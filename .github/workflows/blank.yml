@@ -1,7 +1,6 @@
 
 name: EmployeeManagementSystem CI-CD
 
-# When should the workflow run?
 on:
   push:
     branches:
@@ -11,19 +10,17 @@ on:
     branches:
       - main
 
-# Workflow jobs
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
 
-      # Step 1: Download source code
+      # Step 1: Checkout source code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Install .NET SDK
+      # Step 2: Setup .NET SDK
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -31,17 +28,17 @@ jobs:
 
       # Step 3: Restore dependencies
       - name: Restore Dependencies
-        run: dotnet restore ./WebApplication1/WebApplication1.csproj
+        run: dotnet restore ./EmployeeManagementSystem/EmployeeManagementSystem.csproj
 
       # Step 4: Build application
       - name: Build Application
-        run: dotnet build ./WebApplication1/WebApplication1.csproj --configuration Release --no-restore
+        run: dotnet build ./EmployeeManagementSystem/EmployeeManagementSystem.csproj --configuration Release --no-restore
 
       # Step 5: Publish application
       - name: Publish Application
-        run: dotnet publish ./WebApplication1/WebApplication1.csproj --configuration Release --output ./publish
+        run: dotnet publish ./EmployeeManagementSystem/EmployeeManagementSystem.csproj --configuration Release --output ./publish
 
-      # Step 6: Save published files
+      # Step 6: Upload artifact
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
